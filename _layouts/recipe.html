@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{%- comment -%}
+  Splits the rendered markdown into intro / ingredients / method / notes,
+  using the "## Ingredients", "## Method" and "## My notes" headings.
+{%- endcomment -%}
+{%- assign halves = content | split: '<h2 id="my-notes">' -%}
+{%- assign body = halves[0] -%}
+{%- assign notes = "" -%}
+{%- if halves.size > 1 -%}
+  {%- assign notes_heading = halves[1] | split: '</h2>' | first -%}
+  {%- assign notes = halves[1] | remove_first: notes_heading | remove_first: '</h2>' -%}
+{%- endif -%}
+{%- assign notes_text = notes | strip_html | strip -%}
+
+<main class="recipe">
+  <a class="back" id="back" href="{{ '/' | relative_url }}">&larr; All recipes</a>
+
+  <header>
+    <h1>{{ page.title | escape_once }}</h1>
+    <p class="meta">
+      {%- if page.serves %}<span>Serves {{ page.serves }}</span>{% endif -%}
+      {%- if page.time %}<span>{{ page.time }} min</span>{% endif -%}
+      {%- if page.book and page.book != "" %}<span>{{ page.book | escape_once }}{% if page.page %}, p. {{ page.page }}{% endif %}</span>
+      {%- elsif page.page %}<span>p. {{ page.page }}</span>{% endif -%}
+    </p>
+    <p class="tags">
+      {%- assign fields = "diet,course,cuisine,tags" | split: "," -%}
+      {%- for field in fields -%}
+        {%- assign values = page[field] | join: "|" | split: "|" -%}
+        {%- for value in values -%}
+          <a href="{{ '/' | relative_url }}?{{ field }}={{ value | url_encode }}">{{ value | escape_once }}</a>
+        {%- endfor -%}
+      {%- endfor -%}
+    </p>
+  </header>
+
+  {% if page.image and page.image != "" %}
+  <img class="hero" src="{{ '/images/' | append: page.image | relative_url }}" alt="{{ page.title | escape_once }}">
+  {% endif %}
+
+  {% assign at_ingredients = body | split: '<h2 id="ingredients">' %}
+  {% assign at_method = at_ingredients[1] | split: '<h2 id="method">' %}
+  {% if at_ingredients.size > 1 and at_method.size > 1 %}
+    <div class="intro">{{ at_ingredients[0] }}</div>
+    <div class="columns">
+      <section class="ingredients"><h2 id="ingredients">{{ at_method[0] }}</section>
+      <section class="method"><h2 id="method">{{ at_method[1] }}</section>
+    </div>
+  {% else %}
+    {{ body }}
+  {% endif %}
+
+  {% if notes_text != "" or notes contains "<img" %}
+  <aside class="notes" aria-labelledby="my-notes">
+    <h2 id="my-notes">My notes</h2>
+    {{ notes }}
+  </aside>
+  {% endif %}
+</main>
+
+<script src="{{ '/assets/recipe.js' | relative_url }}"></script>

@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{%- assign recipes = site.recipes | sort_natural: "title" -%}
+<div class="index">
+  <aside class="sidebar">
+    <h1>{{ site.title | escape_once }}</h1>
+    <input type="search" id="search" placeholder="Search recipes" aria-label="Search recipes" autocomplete="off">
+    <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filters</button>
+    <div id="filters">
+      <label class="time">
+        <span class="group-title">Total time</span>
+        <select id="time">
+          <option value="">Any</option>
+          <option value="15">15 min or less</option>
+          <option value="30">30 min or less</option>
+          <option value="45">45 min or less</option>
+          <option value="60">1 hour or less</option>
+        </select>
+      </label>
+      <div id="facets"></div>
+      <button type="button" id="clear" hidden>Clear all</button>
+    </div>
+  </aside>
+
+  <main>
+    <p id="count" role="status">{{ recipes.size }} recipes</p>
+    <ul class="cards" id="cards">
+      {% for r in recipes %}
+      {%- capture text %}{{ r.title }} {{ r.book }} {{ r.diet | join: " " }} {{ r.course | join: " " }} {{ r.cuisine | join: " " }} {{ r.tags | join: " " }} {{ r.content | strip_html }}{% endcapture -%}
+      <li class="card"
+          data-time="{{ r.time }}"
+          data-diet="{{ r.diet | join: '|' | escape_once }}"
+          data-course="{{ r.course | join: '|' | escape_once }}"
+          data-cuisine="{{ r.cuisine | join: '|' | escape_once }}"
+          data-tags="{{ r.tags | join: '|' | escape_once }}"
+          data-book="{{ r.book | escape_once }}"
+          data-search="{{ text | normalize_whitespace | escape_once }}">
+        <a href="{{ r.url | relative_url }}">
+          {% if r.image and r.image != "" %}<img src="{{ '/images/' | append: r.image | relative_url }}" alt="" loading="lazy">{% endif %}
+          <span class="card-text">
+            <span class="card-title">{{ r.title | escape_once }}</span>
+            <span class="meta">
+              {%- if r.time %}<span>{{ r.time }} min</span>{% endif -%}
+              {%- if r.serves %}<span>Serves {{ r.serves }}</span>{% endif -%}
+              {%- if r.book and r.book != "" %}<span>{{ r.book | escape_once }}</span>{% endif -%}
+            </span>
+            <span class="card-tags">{{ r.diet | join: ", " | escape_once }}</span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p id="empty" hidden>No recipes match. Try removing a filter.</p>
+  </main>
+</div>
+
+<script src="{{ '/assets/index.js' | relative_url }}"></script>
