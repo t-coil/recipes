@@ -23,6 +23,10 @@ Copy `_template.md` into `_recipes/`, rename it (the file name becomes the URL),
 
 Keep the `## Ingredients`, `## Method` and `## My notes` headings as they are, because the layout looks for them. Use `###` for groups inside the ingredients.
 
+## Recipe size buttons
+
+The ½×, 1×, 2× and 3× buttons scale the numbers in the ingredients list, so write amounts as digits ("1 onion", not "one onion"). Pack sizes like "2 x 400g tins" keep their size and only the count changes. Amounts written in the method don't scale.
+
 ## Notes
 
 Anything under `## My notes` appears in its own box, separate from the recipe, and is searchable. The box is hidden while the section is empty. Keep it as the last section.

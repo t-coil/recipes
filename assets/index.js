@@ -70,6 +70,8 @@ function countFor({ key, match }, value) {
 // ---- Rendering ----
 
 const options = [];
+const summaries = [];
+const SEARCHABLE_AT = 10; // other sections get a search box at this many options
 
 for (const facet of FACETS) {
   // Include values from the URL so a stale bookmark can still be unticked.
@@ -78,11 +80,43 @@ for (const facet of FACETS) {
   ].sort((a, b) => a.localeCompare(b));
   if (!values.length) continue;
 
-  const group = document.createElement("fieldset");
-  const legend = document.createElement("legend");
-  legend.className = "group-title";
-  legend.textContent = facet.title;
-  group.append(legend);
+  const section = document.createElement("details");
+  const summary = document.createElement("summary");
+  const list = document.createElement("div");
+  section.open = true;
+  summary.className = "group-title";
+  summary.textContent = facet.title;
+  list.className = "options";
+  list.setAttribute("role", "group");
+  list.setAttribute("aria-label", facet.title);
+  section.append(summary);
+  summaries.push({ facet, summary });
+
+  if (facet.key === "tags" || values.length >= SEARCHABLE_AT) {
+    const find = document.createElement("input");
+    find.type = "search";
+    find.className = "option-search";
+    find.placeholder = `Find ${facet.title.toLowerCase()}`;
+    find.setAttribute("aria-label", find.placeholder);
+    find.autocomplete = "off";
+    const none = document.createElement("p");
+    none.className = "option-none";
+    none.textContent = "No matches";
+    none.hidden = true;
+    list.append(none);
+    find.addEventListener("input", () => {
+      const text = normalize(find.value.trim());
+      let shown = 0;
+      for (const o of options) {
+        if (o.facet !== facet) continue;
+        o.label.hidden = !normalize(o.value).includes(text);
+        if (!o.label.hidden) shown++;
+      }
+      none.hidden = shown > 0;
+    });
+    section.append(find);
+  }
+  section.append(list);
 
   for (const value of values) {
     const label = document.createElement("label");
@@ -93,14 +127,14 @@ for (const facet of FACETS) {
     name.textContent = value;
     count.className = "option-count";
     label.append(box, name, count);
-    group.append(label);
+    list.append(label);
     box.addEventListener("change", () => {
       state[facet.key][box.checked ? "add" : "delete"](value);
       update();
     });
     options.push({ facet, value, box, count, label });
   }
-  $("facets").append(group);
+  $("facets").append(section);
 }
 
 function update() {
@@ -116,6 +150,12 @@ function update() {
     box.checked = state[facet.key].has(value);
     count.textContent = n;
     label.classList.toggle("none", n === 0 && !box.checked);
+  }
+
+  // Show how many are ticked, so they aren't lost when collapsed or scrolled.
+  for (const { facet, summary } of summaries) {
+    const n = state[facet.key].size;
+    summary.textContent = n ? `${facet.title} (${n})` : facet.title;
   }
 
   const active =
@@ -147,6 +187,10 @@ $("clear").addEventListener("click", () => {
   state.q = $("search").value = "";
   state.time = $("time").value = "";
   for (const { key } of FACETS) state[key].clear();
+  document.querySelectorAll(".option-search").forEach((find) => {
+    find.value = "";
+    find.dispatchEvent(new Event("input"));
+  });
   update();
   $("search").focus();
 });

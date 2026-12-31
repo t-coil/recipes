@@ -14,18 +14,12 @@ layout: default
 {%- endif -%}
 {%- assign notes_text = notes | strip_html | strip -%}
 
-<main class="recipe">
-  <a class="back" id="back" href="{{ '/' | relative_url }}">&larr; All recipes</a>
-
-  <header>
+<header class="recipe-header">
+  <div class="wrap">
+    <a class="back" id="back" href="{{ '/' | relative_url }}">All recipes</a>
     <h1>{{ page.title | escape_once }}</h1>
-    <p class="meta">
-      {%- if page.serves %}<span>Serves {{ page.serves }}</span>{% endif -%}
-      {%- if page.time %}<span>{{ page.time }} min</span>{% endif -%}
-      {%- if page.book and page.book != "" %}<span>{{ page.book | escape_once }}{% if page.page %}, p. {{ page.page }}{% endif %}</span>
-      {%- elsif page.page %}<span>p. {{ page.page }}</span>{% endif -%}
-    </p>
     <p class="tags">
+      {%- if page.time %}<span class="fact-time">{% include time.html minutes=page.time %}</span>{% endif -%}
       {%- assign fields = "diet,course,cuisine,tags" | split: "," -%}
       {%- for field in fields -%}
         {%- assign values = page[field] | join: "|" | split: "|" -%}
@@ -34,8 +28,15 @@ layout: default
         {%- endfor -%}
       {%- endfor -%}
     </p>
-  </header>
+    <p class="facts">
+      {%- if page.serves %}<span>Serves <span id="serves">{{ page.serves }}</span></span>{% endif -%}
+      {%- if page.book and page.book != "" %}<span>{{ page.book | escape_once }}{% if page.page %}, p. {{ page.page }}{% endif %}</span>
+      {%- elsif page.page %}<span>p. {{ page.page }}</span>{% endif -%}
+    </p>
+  </div>
+</header>
 
+<main class="recipe wrap">
   {% if page.image and page.image != "" %}
   <img class="hero" src="{{ '/images/' | append: page.image | relative_url }}" alt="{{ page.title | escape_once }}">
   {% endif %}

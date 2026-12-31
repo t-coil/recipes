@@ -1,0 +1,4 @@
+{%- assign minutes = include.minutes | plus: 0 -%}
+{%- assign h = minutes | divided_by: 60 -%}
+{%- assign m = minutes | modulo: 60 -%}
+{%- if h > 0 %}{{ h }} hr{% endif %}{% if h > 0 and m > 0 %}&#32;{% endif %}{% if m > 0 %}{{ m }} min{% endif -%}

@@ -23,7 +23,7 @@ layout: default
     </div>
   </aside>
 
-  <main>
+  <main class="results">
     <p id="count" role="status">{{ recipes.size }} recipes</p>
     <ul class="cards" id="cards">
       {% for r in recipes %}
@@ -37,16 +37,18 @@ layout: default
           data-book="{{ r.book | escape_once }}"
           data-search="{{ text | normalize_whitespace | escape_once }}">
         <a href="{{ r.url | relative_url }}">
-          {% if r.image and r.image != "" %}<img src="{{ '/images/' | append: r.image | relative_url }}" alt="" loading="lazy">{% endif %}
           <span class="card-text">
             <span class="card-title">{{ r.title | escape_once }}</span>
-            <span class="meta">
-              {%- if r.time %}<span>{{ r.time }} min</span>{% endif -%}
-              {%- if r.serves %}<span>Serves {{ r.serves }}</span>{% endif -%}
-              {%- if r.book and r.book != "" %}<span>{{ r.book | escape_once }}</span>{% endif -%}
+            <span class="card-facts">
+              {%- if r.time %}<span class="card-time">{% include time.html minutes=r.time %}</span>{% endif -%}
+              {%- if r.diet %}<span>{{ r.diet | join: ", " | escape_once }}</span>{% endif -%}
             </span>
-            <span class="card-tags">{{ r.diet | join: ", " | escape_once }}</span>
+            <span class="card-source">
+              {%- if r.book and r.book != "" %}<span>{{ r.book | escape_once }}</span>{% endif -%}
+              {%- if r.serves %}<span>Serves {{ r.serves }}</span>{% endif -%}
+            </span>
           </span>
+          {% if r.image and r.image != "" %}<img src="{{ '/images/' | append: r.image | relative_url }}" alt="" loading="lazy">{% endif %}
         </a>
       </li>
       {% endfor %}
