@@ -1,5 +1,6 @@
 ---
 title: Romesco Sauce with Crispy Butter Beans + Capers
+status: tried
 book: "Bold Beans: Full of Beans"
 page: 20
 serves: 3
@@ -15,7 +16,7 @@ Classic smoky red pepper romesco topped with butter beans and capers crisped up 
 
 ## Ingredients
 
-- 570g (1lb 4½oz) jarred butter beans, drained and rinsed
+- 570g (1lb 4½oz) jarred butter beans or 175g (6oz) dried (see below), drained and rinsed
 - 3 tbsp olive oil
 - 2 rosemary sprigs, leaves picked
 - 2 tbsp capers, drained and dried on a paper towel
@@ -52,6 +53,12 @@ Classic smoky red pepper romesco topped with butter beans and capers crisped up 
 ## Tip
 
 The romesco keeps in the fridge for up to 5 days. Leftovers are great in a sandwich with a bit of salty feta.
+
+## Using dried beans
+
+175g (6oz, a scant cup) dried butter beans cooks up to about 400g, the drained weight of a 570g jar. Soak overnight in plenty of cold water, then drain and rinse. Cover with plenty of fresh water and boil hard for 10 minutes, then simmer for 1–1½ hours until completely soft. Don't cook them from dried in a slow cooker, because it may not get hot enough to make them safe. Add salt near the end.
+
+Drain well and pat very dry, then use as you would the jarred ones. The cooking time at the top assumes jarred.
 
 ## My notes
 
