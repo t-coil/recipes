@@ -1,6 +1,6 @@
 ---
 title: "Zucchini + Pecorino Frittata"
-status: to try
+status: tried
 book: "Instagram"
 page:
 serves: 4 # my estimate, the post doesn't say
