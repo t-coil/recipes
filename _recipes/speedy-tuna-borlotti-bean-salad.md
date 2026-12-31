@@ -5,7 +5,7 @@ book: "Bold Beans: Full of Beans"
 page: 86
 serves: 2
 time: 15
-diet: [gluten-free, dairy-free]
+diet: [pescatarian, gluten-free, dairy-free]
 course: [lunch]
 cuisine: []
 tags: [quick and easy, beans, borlotti beans, tuna, fish, olives, salad]

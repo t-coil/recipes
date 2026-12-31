@@ -11,6 +11,13 @@ const FACETS = [
   { key: "book", title: "Cookbook", match: "any" },
 ];
 
+// Diets that also count as other diets when filtering, so ticking
+// "pescatarian" shows fish recipes plus everything vegetarian or vegan.
+const ALSO_COUNTS_AS = {
+  vegan: ["vegetarian", "pescatarian"],
+  vegetarian: ["pescatarian"],
+};
+
 const $ = (id) => document.getElementById(id);
 
 // Lowercase and drop accents, so "jalapeno" finds "jalapeño".
@@ -26,6 +33,9 @@ const recipes = [...document.querySelectorAll(".card")].map((el) => {
   for (const { key } of FACETS) {
     recipe[key] = el.dataset[key].split("|").filter(Boolean);
   }
+  recipe.diet = [
+    ...new Set(recipe.diet.flatMap((d) => [d, ...(ALSO_COUNTS_AS[d] || [])])),
+  ];
   return recipe;
 });
 
