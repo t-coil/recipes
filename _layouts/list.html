@@ -56,7 +56,7 @@ layout: default
             </span>
             <span class="card-source">
               {%- if r.book and r.book != "" %}<span>{{ r.book | escape_once }}</span>{% endif -%}
-              {%- if r.serves %}<span>Serves {{ r.serves }}</span>{% endif -%}
+              {%- if r.serves %}<span>Serves {{ r.serves }}</span>{% elsif r.makes %}<span>Makes {{ r.makes }}</span>{% endif -%}
             </span>
           </span>
           {% if r.image and r.image != "" %}<img src="{{ '/images/' | append: r.image | relative_url }}" alt="" loading="lazy">{% endif %}

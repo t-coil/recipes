@@ -36,7 +36,8 @@ layout: default
       {%- endfor -%}
     </p>
     <p class="facts">
-      {%- if page.serves %}<span>Serves <span id="serves">{{ page.serves }}</span></span>{% endif -%}
+      {%- if page.serves %}<span>Serves <span id="serves">{{ page.serves }}</span></span>
+      {%- elsif page.makes %}<span>Makes <span id="serves">{{ page.makes }}</span></span>{% endif -%}
       {%- if page.book and page.book != "" %}<span>{{ page.book | escape_once }}{% if page.page %}, p. {{ page.page }}{% endif %}</span>
       {%- elsif page.page %}<span>p. {{ page.page }}</span>{% endif -%}
     </p>
