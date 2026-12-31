@@ -42,8 +42,9 @@ function saveState() {
   for (const { key } of FACETS) state[key].forEach((v) => p.append(key, v));
   const query = p.toString() ? "?" + p : "";
   history.replaceState(null, "", location.pathname + query);
-  // Lets "All recipes" on a recipe page return to this view.
-  try { sessionStorage.setItem("recipes-query", query); } catch {}
+  // Lets the "Back to" link on a recipe page return to this view.
+  // Saved per section, so the two sections keep separate searches.
+  try { sessionStorage.setItem("recipes-query:" + location.pathname, query); } catch {}
 }
 
 // ---- Matching ----
@@ -161,7 +162,8 @@ function update() {
   const active =
     (state.time ? 1 : 0) + FACETS.reduce((n, f) => n + state[f.key].size, 0);
   $("count").textContent = `${shown} ${shown === 1 ? "recipe" : "recipes"}`;
-  $("empty").hidden = shown > 0;
+  $("empty").hidden = shown > 0 || !recipes.length;
+  $("no-recipes").hidden = recipes.length > 0;
   $("clear").hidden = !active && !state.q;
   $("toggle-filters").textContent = active ? `Filters (${active})` : "Filters";
   saveState();

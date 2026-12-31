@@ -1,5 +1,6 @@
 ---
 title: "Recipe Name"
+status: to try
 book: "Cookbook Title"
 page: 1
 serves: 4

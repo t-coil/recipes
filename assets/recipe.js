@@ -11,10 +11,10 @@ document.querySelectorAll(".ingredients li").forEach((li) => {
   li.append(label);
 });
 
-// Return to the index with the same search and filters.
+// Return to the list with the same search and filters.
 try {
-  document.getElementById("back").search =
-    sessionStorage.getItem("recipes-query") || "";
+  const back = document.getElementById("back");
+  back.search = sessionStorage.getItem("recipes-query:" + back.pathname) || "";
 } catch {}
 
 // ---- Scaling amounts ----

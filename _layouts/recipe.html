@@ -14,9 +14,16 @@ layout: default
 {%- endif -%}
 {%- assign notes_text = notes | strip_html | strip -%}
 
+{%- include section.html status=page.status -%}
+{%- assign home = "/" | relative_url -%}
+{%- assign home_name = "Tried and True" -%}
+{%- if section == "to-try" -%}
+  {%- assign home = "/to-try/" | relative_url -%}
+  {%- assign home_name = "Recipes to Try" -%}
+{%- endif -%}
 <header class="recipe-header">
   <div class="wrap">
-    <a class="back" id="back" href="{{ '/' | relative_url }}">All recipes</a>
+    <a class="back" id="back" href="{{ home }}">Back to {{ home_name }}</a>
     <h1>{{ page.title | escape_once }}</h1>
     <p class="tags">
       {%- if page.time %}<span class="fact-time">{% include time.html minutes=page.time %}</span>{% endif -%}
@@ -24,7 +31,7 @@ layout: default
       {%- for field in fields -%}
         {%- assign values = page[field] | join: "|" | split: "|" -%}
         {%- for value in values -%}
-          <a href="{{ '/' | relative_url }}?{{ field }}={{ value | url_encode }}">{{ value | escape_once }}</a>
+          <a href="{{ home }}?{{ field }}={{ value | url_encode }}">{{ value | escape_once }}</a>
         {%- endfor -%}
       {%- endfor -%}
     </p>

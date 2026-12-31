@@ -1,0 +1,3 @@
+{%- comment -%} "status: tried" goes in Tried and True. Anything else goes in Recipes to Try. {%- endcomment -%}
+{%- assign section = include.status | downcase | strip | slice: 0, 5 -%}
+{%- if section != "tried" %}{% assign section = "to-try" %}{% endif -%}

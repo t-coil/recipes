@@ -15,6 +15,7 @@ Copy `_template.md` into `_recipes/`, rename it (the file name becomes the URL),
 | Field | Notes |
 | --- | --- |
 | `title` | Required. Put it in quotes if it contains a colon. |
+| `status` | `to try` puts it under Recipes to Try. `tried` moves it to Tried and True. If left out, it counts as `to try`. |
 | `book`, `page` | Where the recipe came from. |
 | `serves` | Number or text. |
 | `time` | Total minutes, number only. Used by the time filter. |
