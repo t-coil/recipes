@@ -17,7 +17,7 @@ Sausage, fennel seeds and saucy borlotti beans with steamed broccoli and crispy 
 ## Ingredients
 
 - 2 tbsp olive oil
-- 6 good-quality sausages, skins removed
+- 6 small good-quality sausages (about 400g/14oz) or 3–4 large US links, skins removed
 - 2 garlic cloves, crushed
 - 1½–2 tsp fennel seeds, adjust to taste
 - 100ml (3½fl oz) water
