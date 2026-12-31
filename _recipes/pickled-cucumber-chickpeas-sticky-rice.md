@@ -48,7 +48,10 @@ By Samantha Leung, inspired by home-cooked food from Hong Kong. Make a big batch
 
 ## Using dried chickpeas
 
-175g (6oz, a scant cup) dried chickpeas cooks up to about 400g, the drained weight of a 570g jar. Soak overnight in plenty of cold water, then drain and rinse. Cover with plenty of fresh water, bring to the boil and simmer for 1–1½ hours until completely soft. Add salt near the end.
+175g (6oz, a scant cup) dried chickpeas cooks up to about 400g, the drained weight of a 570g jar.
+
+- **Instant Pot:** Rinse, then add 3 cups (700ml) water and a good pinch of salt. Cook on high pressure for 40 minutes. Let the pressure release naturally for 15 minutes, then release the rest. If they're still firm, give them another 5–10 minutes.
+- **Stovetop:** Rinse and cover with water by a few inches. Bring to the boil, then simmer for 2–3 hours until completely soft, topping up the water as needed. Add salt near the end.
 
 Drain well and pat very dry, then use as you would the jarred ones. The cooking time at the top assumes jarred.
 

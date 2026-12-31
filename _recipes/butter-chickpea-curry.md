@@ -65,7 +65,10 @@ Per serving: 25g protein, 20g fibre.
 
 ## Using dried chickpeas
 
-420g (15oz, just over 2 cups) dried chickpeas cooks up to about 960g. This assumes the 960g in the ingredients is a drained weight (4 standard cans), which the book doesn't say. Soak overnight in plenty of cold water, then drain and rinse. Cover with plenty of fresh water, bring to the boil and simmer for 1–1½ hours until completely soft. Add salt near the end.
+420g (15oz, just over 2 cups) dried chickpeas cooks up to about 960g. This assumes the 960g in the ingredients is a drained weight (4 standard cans), which the book doesn't say.
+
+- **Instant Pot:** Rinse, then add 7 cups (1.6 litres) water and a good pinch of salt. Cook on high pressure for 40 minutes. Let the pressure release naturally for 15 minutes, then release the rest. If they're still firm, give them another 5–10 minutes.
+- **Stovetop:** Rinse and cover with water by a few inches. Bring to the boil, then simmer for 2–3 hours until completely soft, topping up the water as needed. Add salt near the end.
 
 Drain well, then use as you would the canned ones. The cooking time at the top assumes canned or jarred.
 

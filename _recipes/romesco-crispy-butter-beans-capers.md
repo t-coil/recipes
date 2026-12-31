@@ -56,7 +56,10 @@ The romesco keeps in the fridge for up to 5 days. Leftovers are great in a sandw
 
 ## Using dried beans
 
-175g (6oz, a scant cup) dried butter beans cooks up to about 400g, the drained weight of a 570g jar. Soak overnight in plenty of cold water, then drain and rinse. Cover with plenty of fresh water and boil hard for 10 minutes, then simmer for 1–1½ hours until completely soft. Don't cook them from dried in a slow cooker, because it may not get hot enough to make them safe. Add salt near the end.
+175g (6oz, a scant cup) dried butter beans cooks up to about 400g, the drained weight of a 570g jar.
+
+- **Instant Pot:** Rinse, then add 3 cups (700ml) water and a good pinch of salt. Cook on high pressure for 20–25 minutes, or up to 40 for giant ones. Let the pressure release naturally for 15 minutes, then release the rest. If they're still firm, give them another 5–10 minutes.
+- **Stovetop:** Rinse and cover with water by a few inches. Boil hard for 10 minutes, then simmer for 1½–2 hours until completely soft, topping up the water as needed. Add salt near the end.
 
 Drain well and pat very dry, then use as you would the jarred ones. The cooking time at the top assumes jarred.
 

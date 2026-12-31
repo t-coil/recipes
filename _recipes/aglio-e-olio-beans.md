@@ -35,9 +35,12 @@ Beans in a garlicky, chilli-spiked olive oil sauce with finely grated broccoli. 
 
 ## Using dried beans
 
-175g (6oz, a scant cup) dried beans cooks up to about 400g, the drained weight of a 570g jar. Soak overnight in plenty of cold water, then drain and rinse. Cover with plenty of fresh water and boil hard for 10 minutes, then simmer for 1–1½ hours until completely soft. Don't cook them from dried in a slow cooker, because it may not get hot enough to make them safe. Add salt near the end.
+175g (6oz, a scant cup) dried beans cooks up to about 400g, the drained weight of a 570g jar.
 
-Keep about 170ml (6fl oz) of the cooking liquid when you drain them. That's your bean stock. If you're using chickpeas, you can skip the hard boil and just simmer them. The cooking time at the top assumes jarred.
+- **Instant Pot:** Rinse, then add 3 cups (700ml) water and a good pinch of salt. Cook on high pressure for 30–35 minutes for white or borlotti beans, 40 for chickpeas. Let the pressure release naturally for 15 minutes, then release the rest. If they're still firm, give them another 5–10 minutes.
+- **Stovetop:** Rinse and cover with water by a few inches. Boil hard for 10 minutes, then simmer for 1½–2½ hours, or 2–3 for chickpeas until completely soft, topping up the water as needed. Add salt near the end.
+
+Keep about 170ml (6fl oz) of the cooking liquid when you drain them. That's your bean stock. The cooking time at the top assumes jarred.
 
 ## My notes
 

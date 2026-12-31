@@ -55,7 +55,10 @@ The pickled cucumbers keep in the fridge for up to 3 months. They're great in a 
 
 ## Using dried chickpeas
 
-90g (3oz) dried chickpeas cooks up to about 200g, the drained weight of half a 570g (1lb 4½oz) jar. Soak overnight in plenty of cold water, then drain and rinse. Cover with plenty of fresh water, bring to the boil and simmer for 1–1½ hours until completely soft. Add salt near the end.
+90g (3oz) dried chickpeas cooks up to about 200g, the drained weight of half a 570g (1lb 4½oz) jar.
+
+- **Instant Pot:** Rinse, then add 2 cups (475ml) water and a good pinch of salt. Cook on high pressure for 40 minutes. Let the pressure release naturally for 15 minutes, then release the rest. If they're still firm, give them another 5–10 minutes.
+- **Stovetop:** Rinse and cover with water by a few inches. Bring to the boil, then simmer for 2–3 hours until completely soft, topping up the water as needed. Add salt near the end.
 
 Drain well, then use as you would the jarred ones. The cooking time at the top assumes jarred.
 
